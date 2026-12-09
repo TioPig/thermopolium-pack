@@ -103,6 +103,14 @@ nav a.l:hover{color:var(--gold2)}
 .kit{display:flex;flex-direction:column}
 .kit ul{flex:1;margin:10px 0 14px;padding-left:20px;color:var(--mute)}
 .kit .foot{display:flex;justify-content:space-between;align-items:baseline;border-top:3px solid #000;padding-top:12px}
+.mnt-img{width:100%;aspect-ratio:1;object-fit:contain;background:#2a2622;border:3px solid #000;box-shadow:inset 3px 3px 0 #4a423a,inset -3px -3px 0 #15120f;margin-bottom:10px}
+.mnt-cols{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 4px}
+.mnt-cols button{width:42px;height:42px;padding:2px;background:#2a2622;border:2px solid #000;cursor:pointer}
+.mnt-cols button[aria-pressed="true"]{border-color:var(--gold2);box-shadow:0 0 0 2px #000}
+.mnt-cols img{width:100%;height:100%;object-fit:contain}
+.mnt .clp{margin:0}
+.mnt-precios{grid-template-columns:repeat(auto-fit,minmax(290px,1fr));margin-bottom:18px}
+.mnt-precio{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;font-weight:600}
 .kit h3 .ic-inline{width:32px;height:32px;vertical-align:middle;margin-right:6px;image-rendering:pixelated}
 .note{background:#22301f;border:3px solid #000;box-shadow:var(--bisel);color:#d5ecd0;padding:14px 18px;margin:24px 0 0}
 .note.warn{background:#3a2418;color:#f3d9c6}
@@ -215,11 +223,12 @@ footer{padding:36px 0;border-top:4px solid #000;color:var(--mute);font-size:.9re
 
 <section id="tiendita"><div class="wrap">
   <h2>Tiendita</h2>
-  <p class="lead">El Platino, los kits y Heatcraft se pagan por transferencia. El catálogo se compra dentro del juego con <b>Monedas de Platino</b> y es solo apariencia.</p>
+  <p class="lead">El Platino, los kits, las monturas y Heatcraft se pagan por transferencia. El catálogo se compra dentro del juego con <b>Monedas de Platino</b> y es solo apariencia.</p>
 
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" aria-selected="true" data-p="platino">🪙 Platino</button>
     <button class="tab" role="tab" aria-selected="false" data-p="kits">🎒 Kits</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="monturas">🐎 Monturas</button>
     <button class="tab" role="tab" aria-selected="false" data-p="cosmeticos">✨ Catálogo</button>
     <button class="tab" role="tab" aria-selected="false" data-p="heatcraft">🔥 Heatcraft</button>
   </div>
@@ -230,8 +239,14 @@ footer{padding:36px 0;border-top:4px solid #000;color:var(--mute);font-size:.9re
   </div>
 
   <div class="panel" id="p-kits" role="tabpanel" hidden>
-    <p class="lead">Kits para empezar con lo justo: equipo de aventurero, monturas o cosas de granja, pesca y hogar. Cada kit se compra una vez por jugador.</p>
+    <p class="lead">Kits para empezar con lo justo: equipo de aventurero o cosas de granja, pesca y hogar. Cada kit se compra una vez por jugador.</p>
     <div class="grid" id="kits"></div>
+  </div>
+
+  <div class="panel" id="p-monturas" role="tabpanel" hidden>
+    <p class="lead">Todas las monturas y todos sus colores, como se ven en el menú de monturas del juego (tecla <b>M</b>). Elige la montura y el color, o pide una sorpresa (un color al azar que no tengas). Te llega como objeto: clic derecho y queda en tu colección para invocarla cuando quieras.</p>
+    <div class="grid mnt-precios" id="mnt-precios"></div>
+    <div class="grid" id="monturas"></div>
   </div>
 
   <div class="panel" id="p-cosmeticos" role="tabpanel" hidden>
@@ -250,9 +265,9 @@ footer{padding:36px 0;border-top:4px solid #000;color:var(--mute);font-size:.9re
   </div>
 
   <div id="comprar">
-    <h3 style="margin-top:40px">Cómo comprar Platino, kits o Heatcraft</h3>
+    <h3 style="margin-top:40px">Cómo comprar Platino, kits, monturas o Heatcraft</h3>
     <div class="steps">
-      <div class="card"><h3>Elige qué quieres</h3><p>Un paquete de Platino, un kit o algo de Heatcraft.</p></div>
+      <div class="card"><h3>Elige qué quieres</h3><p>Un paquete de Platino, un kit, una montura o algo de Heatcraft.</p></div>
       <div class="card"><h3>Transfiere y avisa</h3><p><span id="contacto"></span> Manda el comprobante con tu <b>nombre de jugador</b>.</p></div>
       <div class="card"><h3>Te llega al juego</h3><p>Se entrega en tu cuenta, aunque estés desconectado.</p></div>
     </div>
@@ -272,7 +287,7 @@ footer{padding:36px 0;border-top:4px solid #000;color:var(--mute);font-size:.9re
     <li><b>Contenido +18 con consentimiento.</b> Lo de Heatcraft solo entre quienes estén de acuerdo, y lejos de las zonas públicas de la Ciudadela.</li>
     <li><b>Construye con espacio.</b> No construyas pegado a otro jugador ni dentro de la Ciudadela sin permiso. Evita granjas o máquinas que causen lag; si el admin pide quitar algo, se quita.</li>
     <li><b>Tratos limpios.</b> Cumple lo que acuerdas. Para tratos seguros usa la Casa de Subastas. Estafar es motivo de sanción.</li>
-    <li><b>Compras.</b> El Platino, los kits y Heatcraft no se devuelven, salvo que falle el servidor. No vendas objetos ni cuentas del servidor por dinero real a otros jugadores.</li>
+    <li><b>Compras.</b> El Platino, los kits, las monturas y Heatcraft no se devuelven, salvo que falle el servidor. No vendas objetos ni cuentas del servidor por dinero real a otros jugadores.</li>
   </ol>
   <div class="note warn"><b>Sanciones:</b> primero un aviso, después una expulsión temporal y, si se repite, el baneo. El admin decide en cada caso y puede saltarse pasos si la falta es grave.</div>
 </div></section>
@@ -314,8 +329,7 @@ const PACKS = [            // pt: Platino que recibe; clp: lo que paga
 const KITS = [             // clp: precio en pesos
   {ic: '🛡️', nombre: 'Kit Nivel Actual', clp: 6000, items: ['Armadura completa (4 piezas) de tu rango actual', 'Arma de clase de tu rango actual a elección', '32 de comida cocinada']},
   {ic: '⚔️', nombre: 'Kit del Aventurero + Clase', clp: 6000, items: ['Armadura de Aventurero completa (4 piezas) y arma de clase de rango F a elección', '32 de comida cocinada', 'Tu clase a elección ya desbloqueada, sin hacer la prueba de clase']},
-  {ic: '🐎', nombre: 'Montura terrestre', clp: 2500, items: ['Una montura terrestre a elección']},
-  {ic: '🐉', nombre: 'Montura voladora', clp: 5000, items: ['Una montura voladora a elección']},
+  {ic: '🥩', nombre: 'Filete Eterno', clp: 10000, items: ['El artefacto Filete Eterno (Artifacts)', 'Un bistec cocinado que nunca se acaba: comes y vuelve a estar listo']},
   {ic: '🧭', nombre: 'Kit del Viajero', clp: 1500, items: ['Saco de dormir', 'Hamaca con cuerda y clavos', '32 antorchas', '16 de comida cocinada']},
   {ic: '🌾', nombre: 'Kit del Granjero', clp: 2500, items: ['Semillas de cebada, avena, lechuga, tomate, fresa y repollo', 'Espantapájaros', 'Azada de hierro', '16 harina de hueso']},
   {ic: '🎣', nombre: 'Kit del Pescador', clp: 2500, items: ['32 cebos', 'Línea de cobre', '3 boyas de colores', '16 de comida cocinada']},
@@ -323,6 +337,23 @@ const KITS = [             // clp: precio en pesos
   {ic: '🏡', nombre: 'Kit del Hogar', clp: 4000, items: ['4 cajoneras de roble', 'Barril de fermentación', 'Maceta de parra', 'Hamaca con cuerda y clavos']},
   {ic: '🎁', nombre: 'Kits de oficio', clp: 11000, items: ['Viajero, Granjero, Pescador, Cocinero y Hogar', 'Ahorras $2.500']},
 ];
+const MONTURAS = [         // colores: cuántos tiene (imágenes img/monturas/<id>_<n>.png); asientos: jinetes
+  {id: 'ridinglizard', nombre: 'Lagarto de Monta', tipo: 'tierra', asientos: 1, colores: 4},
+  {id: 'direwolf', nombre: 'Lobo Terrible', tipo: 'tierra', asientos: 1, colores: 4},
+  {id: 'courierbird', nombre: 'Ave Mensajera', tipo: 'tierra', asientos: 1, colores: 7},
+  {id: 'geckotoalizard', nombre: 'Geckotoa Gigante', tipo: 'tierra', asientos: 1, colores: 3},
+  {id: 'nightmare', nombre: 'Pesadilla', tipo: 'tierra', asientos: 1, colores: 6},
+  {id: 'acencia', nombre: 'Acencia', tipo: 'trepa', asientos: 1, colores: 5},
+  {id: 'archelon', nombre: 'Arquelón', tipo: 'agua', asientos: 2, colores: 4},
+  {id: 'nudibranch', nombre: 'Nudibranquio Gigante', tipo: 'agua', asientos: 1, colores: 5},
+  {id: 'moth', nombre: 'Polilla Gigante', tipo: 'vuelo', asientos: 1, colores: 5},
+  {id: 'netherbat', nombre: 'Murciélago del Nether', tipo: 'vuelo', asientos: 1, colores: 3},
+  {id: 'griffon', nombre: 'Grifo', tipo: 'vuelo', asientos: 2, colores: 6},
+  {id: 'colelytra', nombre: 'Colelytra', tipo: 'vuelo', asientos: 1, colores: 3},
+  {id: 'firebird', nombre: 'Pájaro de Fuego', tipo: 'vuelo', asientos: 2, colores: 4},
+  {id: 'dragon', nombre: 'Dragón', tipo: 'vuelo', asientos: 3, colores: 7},
+];
+const PRECIO_MONTURA = {tierra: {1: 2500, 2: 5000}, vuelo: {1: 5000, 2: 7500, 3: 10000}};   // agua y trepadoras cuestan como las de tierra
 const HEAT = [             // precios en pesos; inmortal: precio con inmortalidad (true = incluida)
   {img: 'heat_jenny', nombre: 'Modo Jenny', sub: 'Habilita convertirte en Jenny. Incluye el modo Mujer x Mujer.',
    precios: [['1 jugador', 5000], ['2 jugadores', 7500]]},
@@ -359,6 +390,27 @@ $('#packs').innerHTML = PACKS.map(p => {
 $('#kits').innerHTML = KITS.map(k => `<div class="card kit"><h3>${k.ic} ${esc(k.nombre)}</h3>
   <ul>${k.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
   <div class="foot"><span class="clp">Una vez por jugador</span><span class="price">$${num(k.clp)}</span></div></div>`).join('');
+
+// Monturas
+const TIPO = {tierra: 'Terrestre', trepa: 'Terrestre · trepa paredes', agua: 'Nadadora', vuelo: 'Voladora'};
+const precioMontura = m => PRECIO_MONTURA[m.tipo === 'vuelo' ? 'vuelo' : 'tierra'][m.asientos];
+const jinetes = a => a + ' jinete' + (a > 1 ? 's' : '');
+$('#mnt-precios').innerHTML = [['🐎', 'Tierra o agua', 1, 2500], ['🐢', 'Tierra o agua', 2, 5000], ['🦋', 'Voladora', 1, 5000], ['🦅', 'Voladora', 2, 7500], ['🐉', 'Voladora', 3, 10000]]
+  .map(([ic, t, a, v]) => `<div class="card mnt-precio"><span>${ic} ${t} · ${jinetes(a)}</span><span class="price">$${num(v)}</span></div>`).join('');
+$('#monturas').innerHTML = MONTURAS.map(m => `<div class="card kit mnt" data-id="${m.id}">
+  <img class="mnt-img" src="img/monturas/${m.id}_1.png" alt="${esc(m.nombre)}, color 1" loading="lazy">
+  <h3>${esc(m.nombre)}</h3><p class="clp">${TIPO[m.tipo]} · ${jinetes(m.asientos)}</p>
+  <div class="mnt-cols">${Array.from({length: m.colores}, (_, i) => `<button type="button" aria-pressed="${i === 0}" aria-label="Color ${i + 1}" title="Color ${i + 1}" data-n="${i + 1}"><img src="img/monturas/${m.id}_${i + 1}.png" alt="" loading="lazy"></button>`).join('')}</div>
+  <p class="clp mnt-n">Color 1 de ${m.colores}</p>
+  <div class="foot"><span class="clp">Color a elección o sorpresa</span><span class="price">$${num(precioMontura(m))}</span></div></div>`).join('');
+$('#monturas').addEventListener('click', e => {
+  const b = e.target.closest('.mnt-cols button'); if (!b) return;
+  const card = b.closest('.mnt'), id = card.dataset.id, n = b.dataset.n, m = MONTURAS.find(x => x.id === id);
+  const img = card.querySelector('.mnt-img');
+  img.src = `img/monturas/${id}_${n}.png`; img.alt = `${m.nombre}, color ${n}`;
+  card.querySelectorAll('.mnt-cols button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  card.querySelector('.mnt-n').textContent = `Color ${n} de ${m.colores}`;
+});
 
 // Heatcraft
 const fila = (txt, v) => `<div class="foot"><span class="clp">${txt}</span><span class="price">${v}</span></div>`;
