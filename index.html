@@ -8,7 +8,7 @@
 <link rel="icon" href="img/icono.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* Estilo Minecraft (2026-11-21): letra pixelada, texturas propias (img/arte: piedra, tierra, pasto, madera, dibujadas
    para la página, no son las de Mojang), paneles y botones con bisel como la interfaz del juego, esquinas rectas. */
@@ -16,7 +16,7 @@
   --bg:#141210; --bg2:#1b1714; --card:#2b2723; --line:#000; --text:#f2ece2; --mute:#bdb3a4;
   --gold:#e8b44c; --gold2:#ffd85a; --ember:#d9652b; --ok:#5fbf6a;
   --comun:#d8d8d8; --raro:#55ffff; --epico:#ff55ff; --legendario:#ffaa00;   /* colores de rareza del juego */
-  --px:"Pixelify Sans","Courier New",monospace;
+  --px:"Rubik",system-ui,sans-serif;
   --bisel:inset 3px 3px 0 rgba(255,255,255,.10),inset -3px -3px 0 rgba(0,0,0,.45);
 }
 *{box-sizing:border-box}
@@ -312,8 +312,10 @@ const PACKS = [            // pt: Platino que recibe; clp: lo que paga
   {nombre: 'Tesoro',   pt: 2600, clp: 20000},
 ];
 const KITS = [             // clp: precio en pesos
-  {ic: '🛡️', nombre: 'Kit del Aventurero', clp: 3000, items: ['Armadura de Aventurero completa (4 piezas)', 'Arma de clase de rango F a elección', '32 de comida cocinada']},
-  {ic: '⚔️', nombre: 'Kit del Aventurero + Clase', clp: 6000, items: ['Todo el Kit del Aventurero', 'Tu clase a elección ya desbloqueada, sin hacer la prueba de clase']},
+  {ic: '🛡️', nombre: 'Kit Nivel Actual', clp: 6000, items: ['Armadura completa (4 piezas) de tu rango actual', 'Arma de clase de tu rango actual a elección', '32 de comida cocinada']},
+  {ic: '⚔️', nombre: 'Kit del Aventurero + Clase', clp: 6000, items: ['Armadura de Aventurero completa (4 piezas) y arma de clase de rango F a elección', '32 de comida cocinada', 'Tu clase a elección ya desbloqueada, sin hacer la prueba de clase']},
+  {ic: '🐎', nombre: 'Montura terrestre', clp: 2500, items: ['Una montura terrestre a elección']},
+  {ic: '🐉', nombre: 'Montura voladora', clp: 5000, items: ['Una montura voladora a elección']},
   {ic: '🧭', nombre: 'Kit del Viajero', clp: 1500, items: ['Saco de dormir', 'Hamaca con cuerda y clavos', '32 antorchas', '16 de comida cocinada']},
   {ic: '🌾', nombre: 'Kit del Granjero', clp: 2500, items: ['Semillas de cebada, avena, lechuga, tomate, fresa y repollo', 'Espantapájaros', 'Azada de hierro', '16 harina de hueso']},
   {ic: '🎣', nombre: 'Kit del Pescador', clp: 2500, items: ['32 cebos', 'Línea de cobre', '3 boyas de colores', '16 de comida cocinada']},
